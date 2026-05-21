@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "691497958911",
+    "project_id": "nutrivision-435fd",
+    "storage_bucket": "nutrivision-435fd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:691497958911:android:7527082b43a8cb36b4fbca",
+        "android_client_info": {
+          "package_name": "com.example.nutrition"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "691497958911-ni017dqdab6hr5d8ucm22foumb8ite29.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAniUs2C3b03qTUTBOORktU-VmjP04jOzo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "691497958911-ni017dqdab6hr5d8ucm22foumb8ite29.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "691497958911-uder0mghmgilo4v12hrmkj5vma6ncu6f.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.nutrivision"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:691497958911:android:afd5a613f29647eeb4fbca",
+        "android_client_info": {
+          "package_name": "com.example.nutrivision"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "691497958911-ni017dqdab6hr5d8ucm22foumb8ite29.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAniUs2C3b03qTUTBOORktU-VmjP04jOzo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "691497958911-ni017dqdab6hr5d8ucm22foumb8ite29.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "691497958911-uder0mghmgilo4v12hrmkj5vma6ncu6f.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.nutrivision"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

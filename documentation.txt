@@ -1,0 +1,94 @@
+NutriVision Demo Documentation
+
+1. Objectif de la démo
+---------------------
+- Présenter l'application NutriVision dans son flux complet : démarrage, onboarding, authentification, analyse alimentaire et historique.
+- Montrer que chaque utilisateur a son propre espace, son historique et peut se déconnecter puis se reconnecter.
+- Valider la gestion des erreurs, le feedback utilisateur et la persistance des données.
+
+2. Points clés à montrer
+------------------------
+- SplashScreen initial.
+- Onboarding s'affiche pour le premier lancement.
+- Page de connexion (Login) centrée et facile à utiliser.
+- Page d'inscription (Register) également centrée.
+- Authentification Firebase via email/password.
+- Redirection automatique vers Home après connexion.
+- Présence d'une icône utilisateur pour se déconnecter.
+- Déconnexion renvoyant vers Login.
+- Historique personnel enregistré dans Firestore pour chaque utilisateur.
+
+3. Scénario de démonstration
+---------------------------
+A. Démarrage de l'application
+   - Lancer l'application.
+   - Afficher le SplashScreen.
+   - Naviguer automatiquement vers l'écran d'authentification.
+
+B. Première utilisation
+   - Si c'est la première utilisation, l'Onboarding s'affiche.
+   - Parcourir l'Onboarding si besoin.
+   - Arriver sur l'écran Login.
+
+C. Inscription
+   - Cliquer sur "Already have an account? Log in here" si besoin.
+   - Ou créer un nouveau compte via Sign up.
+   - Saisir email, mot de passe et confirmation.
+   - Valider l'inscription.
+   - Vérifier que l'utilisateur est redirigé vers Home.
+
+D. Connexion
+   - Sur l'écran Login, saisir les identifiants d'un compte existant.
+   - Cliquer sur "Log in".
+   - Attendre la redirection vers Home.
+
+E. Home et historique
+   - Montrer l'écran Home.
+   - Naviguer vers l'onglet caméra ou compte.
+   - Vérifier l'historique des scans de l'utilisateur.
+   - Montrer que les données sont spécifiques à l'utilisateur connecté.
+
+F. Déconnexion
+   - Cliquer sur l'icône utilisateur en haut.
+   - Confirmer la déconnexion.
+   - Vérifier le retour vers l'écran Login.
+   - Reconnecter avec le même compte pour confirmer la persistance de l'historique.
+
+4. Fonctionnalités à souligner
+-----------------------------
+- Utilisation de Riverpod pour la gestion des états.
+- Firebase Auth pour l'authentification.
+- Firestore pour la persistance de chaque historique utilisateur.
+- Feedback utilisateur avec SnackBars et indicateurs de chargement.
+- UI/UX responsive et propre.
+- Séparation claire entre onboarding, auth et home.
+
+5. Vérifications techniques
+---------------------------
+- Vérifier que l'utilisateur connecté accède à son propre historique.
+- Vérifier que la page Login est bien centrée.
+- Vérifier que la page Register est bien centrée.
+- Vérifier la présence du bouton de déconnexion.
+- Vérifier que la déconnexion renvoie au Login.
+- Vérifier la gestion des erreurs si saisie incorrecte ou absence de réseau.
+
+6. Conseils pour la présentation
+--------------------------------
+- Commencer par l'architecture générale : core, features, models, widgets.
+- Expliquer rapidement l'organisation du projet.
+- Mettre en avant les points forts : onboarding, auth, historique utilisateur, persistance.
+- Montrer un cycle complet : inscription -> connexion -> historique -> déconnexion -> reconnexion.
+- Conclure avec les prochaines améliorations possibles (dashboard nutritionnel, statistiques, mode sombre, multi-langues).
+
+
+
+7. Explication
+--------------------------------
+Si l’API échoue → utiliser un modèle local TensorFlow Lite
+
+*Provider	Type	Utilité*
+currentUserProvider ->	StreamProvider	-> L'utilisateur connecté
+historyProvider	  -> StreamProvider	-> Historique personnalisé
+authStateProvider	-> StateNotifierProvider -> 	Login/Signup actions
+aiServiceProvider	-> Provider	Service IA
+authServiceProvider	-> Provider	Service >Auth Firebase
