@@ -1,217 +1,137 @@
-# Flutter Nutrition App
+# 🥗 Flutter Nutrition
 
-Application Flutter de nutrition avec :
-- Authentification Firebase
-- Analyse IA des aliments
-- Scanner / caméra
-- Historique nutritionnel
-- Support Android / iOS / Web / Desktop
+Application de nutrition multiplateforme développée avec Flutter : analysez vos aliments grâce à l'IA et suivez votre historique nutritionnel.
 
----
-
-# 1. Cloner le projet
-
-```bash
-git clone https://github.com/EyaIbenRadhouane/Flutter-Nutrition.git
-```
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase&logoColor=white)
+![TensorFlow Lite](https://img.shields.io/badge/TensorFlow%20Lite-FF6F00?logo=tensorflow&logoColor=white)
 
 ---
 
-# 2. Ouvrir le projet
+## Sommaire
 
-```bash
-cd Flutter-Nutrition
-code .
-```
+- [Fonctionnalités](#-fonctionnalités)
+- [Technologies](#️-technologies)
+- [Prérequis](#-prérequis)
+- [Installation](#-installation)
+- [Configuration](#️-configuration)
+- [Lancement](#️-lancement)
+- [Build](#-build)
+- [Dépannage](#-dépannage)
+- [Sécurité](#-sécurité)
+- [Auteure](#-auteure)
 
----
+## Fonctionnalités
 
-# 3. Installer Flutter dependencies
+- 🔐 **Authentification** avec Firebase
+- 🤖 **Analyse IA** des aliments
+- 📷 **Scanner** via la caméra
+- 📊 **Historique nutritionnel**
+- 📱 **Multiplateforme** : Android, iOS, Web et Desktop
 
-```bash
-flutter pub get
-```
+## Technologies
 
----
+| Domaine | Outil |
+|---|---|
+| Framework | Flutter |
+| Langage | Dart |
+| Backend et authentification | Firebase |
+| Gestion d'état | Riverpod |
+| Intelligence artificielle | TensorFlow Lite, API OpenRouter |
 
-# 4. Vérifier Flutter
+## Prérequis
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install)
+- [Git](https://git-scm.com/)
+- Un éditeur, par exemple [VS Code](https://code.visualstudio.com/)
+- Un projet [Firebase](https://console.firebase.google.com/)
+- Une clé API [OpenRouter](https://openrouter.ai/)
+
+Vérifiez votre environnement :
 
 ```bash
 flutter doctor
 ```
 
-Corriger les problèmes si nécessaire.
+## Installation
 
----
-
-# 5. Configuration Firebase
-
-IMPORTANT :
-Les fichiers Firebase peuvent ne pas être sur GitHub.
-
-Vérifier l’existence de :
-
-## Android
-
-```text
-android/app/google-services.json
+```bash
+git clone https://github.com/EyaIbenRadhouane/Flutter-Nutrition.git
+cd Flutter-Nutrition
+flutter pub get
 ```
 
-## iOS
+## Configuration
 
-```text
-ios/Runner/GoogleService-Info.plist
-```
+### 1. Firebase
 
-Si absents :
-- Aller sur Firebase Console
-- Télécharger les fichiers
-- Les remettre dans leurs dossiers
+Les fichiers de configuration Firebase peuvent être absents du dépôt. Téléchargez-les depuis la console Firebase et placez-les ici :
 
----
+| Plateforme | Emplacement |
+|---|---|
+| Android | `android/app/google-services.json` |
+| iOS | `ios/Runner/GoogleService-Info.plist` |
 
-# 6. Configuration API Key
+### 2. Variables d'environnement
 
-Créer un fichier :
-
-```text
-.env
-```
-
-Ajouter :
+Créez un fichier `.env` à la racine du projet :
 
 ```env
 OPENROUTER_API_KEY=YOUR_API_KEY
 ```
 
-NE JAMAIS push ce fichier sur GitHub.
-
----
-
-# 7. Installer flutter_dotenv
-
-Vérifier dans `pubspec.yaml` :
+Vérifiez que `pubspec.yaml` contient la dépendance et déclare le fichier comme ressource :
 
 ```yaml
 dependencies:
   flutter_dotenv: ^5.1.0
+
+flutter:
+  assets:
+    - .env
 ```
 
-Puis :
+Puis relancez `flutter pub get`.
+
+## Lancement
 
 ```bash
-flutter pub get
+flutter devices            # Lister les appareils disponibles
+flutter run                # Appareil ou émulateur mobile
+flutter run -d chrome      # Web
+flutter run -d windows     # Windows
 ```
 
----
+> Si un dossier de plateforme est manquant, générez-le avec `flutter create .`
 
-# 8. Lancer le projet
+## Build
 
-## Android
+| Cible | Commande | Sortie |
+|---|---|---|
+| APK Android | `flutter build apk` | `build/app/outputs/flutter-apk/` |
+| Web | `flutter build web` | `build/web/` |
 
-```bash
-flutter run
-```
+## Dépannage
 
-## Chrome
-
-```bash
-flutter run -d chrome
-```
-
-## Windows
-
-```bash
-flutter run -d windows
-```
-
----
-
-# 9. Générer les plateformes si nécessaire
-
-Si un dossier plateforme manque :
-
-```bash
-flutter create .
-```
-
----
-
-# 10. Nettoyer le projet en cas d’erreur
+En cas d'erreur de compilation :
 
 ```bash
 flutter clean
 flutter pub get
 ```
 
----
-
-# 11. Vérifier les appareils disponibles
+Commandes utiles :
 
 ```bash
-flutter devices
+flutter --version      # Version installée
+flutter logs           # Journaux de l'appareil
+flutter pub upgrade    # Mettre à jour les packages
 ```
 
----
+## Sécurité
 
-# 12. Build APK
-
-```bash
-flutter build apk
-```
-
-APK généré dans :
-
-```text
-build/app/outputs/flutter-apk/
-```
-
----
-
-# 13. Build Web
-
-```bash
-flutter build web
-```
-
----
-
-# 14. Git Commands utiles
-
-## Ajouter modifications
-
-```bash
-git add .
-```
-
-## Commit
-
-```bash
-git commit -m "update"
-```
-
-## Push
-
-```bash
-git push
-```
-
-## Pull dernières modifications
-
-```bash
-git pull
-```
-
----
-
-# 15. IMPORTANT SECURITY
-
-NE JAMAIS :
-- push API keys
-- push `.env`
-- push secrets Firebase
-
-Ajouter dans `.gitignore` :
+Ne publiez jamais vos clés API ni vos secrets. Ajoutez ces lignes à `.gitignore` :
 
 ```gitignore
 .env
@@ -219,41 +139,8 @@ android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
 ```
 
----
+> ⚠️ Le fichier `.env` déclaré dans les ressources est inclus dans l'application compilée : la clé peut en être extraite. Pour une mise en production, faites passer les appels OpenRouter par un serveur ou une fonction backend.
 
-# 16. Technologies utilisées
+## Auteure
 
-- Flutter
-- Dart
-- Firebase
-- Riverpod
-- TensorFlow Lite
-- OpenRouter API
-
----
-
-# 17. Commandes utiles
-
-## Mettre à jour packages
-
-```bash
-flutter pub upgrade
-```
-
-## Vérifier versions
-
-```bash
-flutter --version
-```
-
-## Voir logs
-
-```bash
-flutter logs
-```
-
----
-
-# 18. Auteur
-
-Eya Iben Radhouane
+**Eya Iben Radhouane**
